@@ -1,0 +1,10 @@
+[project]
+name = "tokest-cli"
+version = "0.1.0"
+description = "Estimate token counts for text files with pluggable heuristics."
+authors = [{ name = "Louis Perrin" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tokest = "tokest.cli:main"
