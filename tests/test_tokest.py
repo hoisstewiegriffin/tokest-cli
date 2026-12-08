@@ -75,6 +75,16 @@ class CliTest(unittest.TestCase):
             self.assertNotIn('small.md', out)
             self.assertIn('big.md', out)
 
+    def test_json_reports_skipped_binary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'good.md').write_text('hello', encoding='utf-8')
+            (root / 'bad.bin').write_bytes(b'\xff')
+            code, out = self.run_cli([str(root), '--json'])
+            payload = json.loads(out)
+            self.assertEqual(code, 0)
+            self.assertEqual(len(payload['skipped']), 1)
+
     def test_missing_path_exits_two(self):
         with self.assertRaises(SystemExit) as ctx:
             main(['/definitely/missing'])
