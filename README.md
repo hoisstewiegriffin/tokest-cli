@@ -54,3 +54,4 @@ python -m py_compile tokest/*.py
 ## Limits
 
 The heuristics are estimates. They do not replace model-specific tokenizers when exact billing matters.
+Exclude globs are matched against the full path string, not only the basename.
